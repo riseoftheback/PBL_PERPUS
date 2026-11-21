@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Pengguna - Perpus Kece</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="Admin.css">
+</head>
+
+<body id="page-usermanage">
+    <div class="app-container">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div>
+                <div class="logo-area">
+                    <div class="logo-icon">
+                        <svg width="44" height="44" viewBox="0 0 36 36" fill="none">
+                            <rect x="2" y="2" width="32" height="32" rx="4" stroke="#111" stroke-width="2.5" />
+                            <path
+                                d="M2 13H34M2 23H34M8 5V11M13 5V11M18 5V11M23 5L25 11M28 5L30 11M7 15L9 21M13 15V21M18 15V21M23 15V21M28 15V21M8 25V31M13 25V31M18 25L20 31M24 25V31M29 25V31"
+                                stroke="#111" stroke-width="2" />
+                        </svg>
+                    </div>
+                    <div class="logo-text">
+                        <span class="badge-perpus">Perpus</span>
+                        <span class="brand-name">Kece</span>
+                    </div>
+                </div>
+
+                <nav class="menu-section">
+                    <div class="menu-title">MENU ADMIN</div>
+                    <ul class="nav-list">
+                        <li>
+                            <a href="Admin.html" class="nav-item">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path
+                                        d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7zM6 8h2M6 12h2M16 8h2M16 12h2" />
+                                </svg>
+                                <span>Manajemen Buku</span>
+                            </a>
+                        </li>
+                        <li><a href="Usermanage.html" class="nav-item active"><i
+                                    class="bi bi-people"></i><span>Manajemen Pengguna</span></a></li>
+                        <li><a href="PinjamanReport.html" class="nav-item"><i
+                                    class="bi bi-clipboard-minus"></i><span>Laporan Peminjaman</span></a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="user-card-wrapper">
+                <div class="user-card">
+                    <div class="user-info">
+                        <div class="avatar"><i class="bi bi-person"></i></div>
+                        <div class="user-details">
+                            <h4 id="namaAdminCard">Rasya</h4>
+                            <p>Administrator Perpustakaan</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- KONTEN KANAN -->
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="search-box">
+                    <i class="bi bi-search text-muted"></i>
+                    <input type="text" id="searchInput" placeholder="Cari nama anggota atau email...">
+                </div>
+            </header>
+
+            <main class="content-area">
+                <!-- VIEW 1: DAFTAR UTAMA PENGGUNA -->
+                <div id="userListSection">
+                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+                        <div>
+                            <h3 class="fw-bold mb-1" style="color: #1E140C;">Manajemen Pengguna</h3>
+                            <p class="text-muted small mb-0">Kelola data seluruh anggota, pantau status keaktifan, dan
+                                tinjau status peminjaman buku perpustakaan.</p>
+                        </div>
+                        <button type="button" class="btn btn-light border rounded-3 px-3 py-2 small fw-semibold"
+                            onclick="eksporPenggunaCSV()">
+                            <i class="bi bi-download me-1"></i> Ekspor CSV
+                        </button>
+                    </div>
+
+                    <!-- 4 Kartu Statistik Pengguna -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-12 col-sm-6 col-xl-3">
+                            <div class="card border-0 shadow-sm rounded-4 p-3 h-100">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div><small class="text-muted">Pengguna Online</small>
+                                        <h3 class="fw-bold my-1" id="statUserOnline">0</h3><small
+                                            class="fw-semibold text-success">Sedang online aktif</small>
+                                    </div>
+                                    <span class="p-3 rounded-4 bg-success-subtle text-success"><i
+                                            class="bi bi-wifi fs-5"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6 col-xl-3">
+                            <div class="card border-0 shadow-sm rounded-4 p-3 h-100">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div><small class="text-muted">Anggota Aktif</small>
+                                        <h3 class="fw-bold my-1" id="statUserAktif">0</h3><small
+                                            class="text-muted">Terverifikasi</small>
+                                    </div>
+                                    <span class="p-3 rounded-4 badge-coklat"><i
+                                            class="bi bi-person-check fs-5"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6 col-xl-3">
+                            <div class="card border-0 shadow-sm rounded-4 p-3 h-100">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div><small class="text-muted">Anggota Baru</small>
+                                        <h3 class="fw-bold my-1" id="statUserBaru">0</h3><small
+                                            class="text-muted">Menunggu verifikasi</small>
+                                    </div>
+                                    <span class="p-3 rounded-4" style="background-color: #FDF3E7; color: #B45309;"><i
+                                            class="bi bi-person-plus fs-5"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6 col-xl-3">
+                            <div class="card border-0 shadow-sm rounded-4 p-3 h-100">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div><small class="text-muted">Terlambat / Diblokir</small>
+                                        <h3 class="fw-bold my-1 text-danger" id="statUserTerlambat">0</h3><small
+                                            class="text-danger">Perlu ditindaklanjuti</small>
+                                    </div>
+                                    <span class="p-3 rounded-4 bg-danger-subtle text-danger"><i
+                                            class="bi bi-exclamation-triangle fs-5"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tabel Daftar Anggota -->
+                    <div class="card border-0 shadow-sm rounded-4 p-3">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                            <div class="d-flex flex-wrap gap-2" id="filterTabStatusUser">
+                                <button type="button"
+                                    class="btn btn-sm btn-coklat rounded-pill px-3 py-2 fw-semibold active"
+                                    onclick="setFilterStatusUser('semua', this)">Semua (<span
+                                        id="tabCountSemua">0</span>)</button>
+                                <button type="button" class="btn btn-sm btn-light rounded-pill px-3 py-2 fw-semibold"
+                                    onclick="setFilterStatusUser('online', this)">Online (<span
+                                        id="tabCountOnline">0</span>)</button>
+                                <button type="button" class="btn btn-sm btn-light rounded-pill px-3 py-2 fw-semibold"
+                                    onclick="setFilterStatusUser('baru', this)">Baru (<span
+                                        id="tabCountBaru">0</span>)</button>
+                                <button type="button" class="btn btn-sm btn-light rounded-pill px-3 py-2 fw-semibold"
+                                    onclick="setFilterStatusUser('banned', this)">Dibanned (<span
+                                        id="tabCountBanned">0</span>)</button>
+                            </div>
+
+                            <div class="d-flex gap-2">
+                                <div class="input-group input-group-sm" style="width: 230px;">
+                                    <span class="input-group-text bg-light border-end-0 rounded-start-pill ps-3"><i
+                                            class="bi bi-search text-muted"></i></span>
+                                    <input type="text" id="filterCariUser"
+                                        class="form-control bg-light border-start-0 rounded-end-pill py-2"
+                                        placeholder="Cari nama atau email..." oninput="renderTabelPengguna()">
+                                </div>
+                                <select id="filterPeranUser" class="form-select form-select-sm rounded-pill py-2"
+                                    style="width: 140px;" onchange="renderTabelPengguna()">
+                                    <option value="">Semua Peran</option>
+                                    <option value="Mahasiswa">Mahasiswa</option>
+                                    <option value="Dosen">Dosen</option>
+                                    <option value="Umum">Umum</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table align-middle mb-0">
+                                <thead class="small text-muted border-bottom">
+                                    <tr>
+                                        <th>NAMA & EMAIL</th>
+                                        <th>PERAN</th>
+                                        <th>STATUS</th>
+                                        <th>KETERANGAN PINJAMAN</th>
+                                        <th class="text-end">AKSI</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbodyDaftarPengguna"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW 2: HALAMAN DETAIL ANGGOTA -->
+                <div id="detailAnggotaSection" class="d-none">
+                    <button type="button" class="btn btn-sm btn-light border rounded-pill px-3 mb-3 fw-semibold"
+                        onclick="tutupDetailAnggota()">
+                        <i class="bi bi-arrow-left me-1"></i> Kembali ke Daftar Anggota
+                    </button>
+
+                    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                            <div class="d-flex align-items-center gap-3">
+                                <div id="detInisial"
+                                    class="rounded-4 d-flex align-items-center justify-content-center fw-bold fs-3 btn-coklat"
+                                    style="width: 68px; height: 68px;">--</div>
+                                <div>
+                                    <div class="d-flex align-items-center gap-2 mb-1">
+                                        <h4 class="fw-bold mb-0" style="color: #1E140C;" id="detNama">-</h4>
+                                        <span id="detBadgeStatus"></span>
+                                    </div>
+                                    <div class="text-muted small mb-1">
+                                        <span class="badge bg-light text-dark border me-2" id="detPeran">-</span>
+                                        <i class="bi bi-envelope me-1"></i><span id="detEmail">-</span>
+                                    </div>
+                                    <small class="text-muted"><i class="bi bi-calendar3 me-1"></i>Bergabung sejak
+                                        <strong id="detTglGabung">-</strong></small>
+                                </div>
+                            </div>
+
+                            <div class="d-flex gap-2">
+                                <button type="button" id="btnToggleBanAnggota"
+                                    class="btn btn-danger rounded-3 px-3 py-2 small fw-semibold"><i
+                                        class="bi bi-slash-circle me-1"></i> Ban Anggota</button>
+                                <button type="button" id="btnHapusAnggotaDet"
+                                    class="btn btn-outline-secondary rounded-3 px-3 py-2 small fw-semibold"><i
+                                        class="bi bi-trash"></i></button>
+                            </div>
+                        </div>
+
+                        <div id="bannerBanned" class="alert alert-danger d-none mt-3 mb-0 rounded-3 py-2 small">
+                            <i class="bi bi-exclamation-octagon-fill me-1"></i>
+                            <strong>Akun Dibanned:</strong> Anggota ini diblokir sementara dan tidak dapat masuk atau
+                            meminjam buku baru.
+                        </div>
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-12 col-lg-6">
+                            <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h6 class="fw-bold mb-0"><i class="bi bi-book me-1" style="color: #6B4423;"></i>
+                                        Buku Sedang Dipinjam</h6>
+                                    <span class="badge rounded-pill" style="background-color: #FDF3E7; color: #92400E;"
+                                        id="detJumlahPinjamAktif">0 Buku</span>
+                                </div>
+                                <div id="detListPinjamAktif" class="d-flex flex-column gap-2"></div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-lg-6">
+                            <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h6 class="fw-bold mb-0"><i class="bi bi-clock-history me-1 text-secondary"></i>
+                                        Riwayat Peminjaman</h6>
+                                    <span class="small text-muted" id="detJumlahRiwayat">0 Selesai</span>
+                                </div>
+                                <div id="detListRiwayat" class="d-flex flex-column gap-2"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="Admin.js"></script>
+</body>
+
+</html>

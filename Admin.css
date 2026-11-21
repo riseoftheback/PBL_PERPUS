@@ -1,0 +1,154 @@
+/* =========================================================================
+   VARIABEL TEMA & RESET DASAR
+   ========================================================================= */
+:root {
+  --coklat-utama: #6B4423;
+  --coklat-hover: #462B1A;
+  --coklat-sidebar: #B6895B;
+  --border-sidebar: #9E7348;
+  --bg-krem: #FAF7F2;
+  --bg-badge-coklat: #F5EFE8;
+  --teks-gelap: #1E140C;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.app-container {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #FFFFFF;
+}
+
+/* =========================================================================
+   SIDEBAR KIRI & KARTU ADMIN
+   ========================================================================= */
+.sidebar {
+  width: 310px;
+  background-color: var(--coklat-sidebar);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid var(--border-sidebar);
+  flex-shrink: 0;
+}
+
+.logo-area {
+  height: 100px;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid var(--border-sidebar);
+}
+
+.logo-icon { width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; }
+.logo-text { display: flex; flex-direction: column; }
+
+.badge-perpus {
+  background-color: #000000;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 7px;
+  width: fit-content;
+  margin-bottom: 4px;
+}
+
+.brand-name { font-size: 28px; font-weight: 800; color: #000000; line-height: 1; }
+
+.menu-section { padding: 28px 20px; }
+.menu-title { font-size: 13px; font-weight: 700; color: #3E2718; letter-spacing: 0.8px; margin-bottom: 18px; padding-left: 16px; }
+.nav-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 20px;
+  border-radius: 14px;
+  color: var(--teks-gelap);
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.nav-item i, .nav-item svg { font-size: 22px; flex-shrink: 0; }
+.nav-item:hover, .nav-item.active { background-color: var(--coklat-hover); color: #FFFFFF; }
+
+.user-card-wrapper { padding: 20px; }
+.user-card {
+  background-color: #F8F6F4;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.user-info { display: flex; align-items: center; gap: 12px; }
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: #E2DFDC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #555555;
+  flex-shrink: 0;
+}
+.avatar i { font-size: 22px; }
+.user-details h4 { font-size: 14px; font-weight: 700; color: var(--teks-gelap); margin: 0 0 2px; }
+.user-details p { font-size: 12px; color: #777777; margin: 0; }
+
+/* =========================================================================
+   AREA KANAN, TOPBAR & KONTEN ADMIN
+   ========================================================================= */
+.main-wrapper { flex-grow: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+.topbar {
+  height: 100px;
+  background-color: var(--coklat-sidebar);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 40px;
+  border-bottom: 1px solid var(--border-sidebar);
+  flex-shrink: 0;
+}
+
+.search-box {
+  background-color: #FFFFFF;
+  width: 100%;
+  max-width: 680px;
+  height: 54px;
+  border-radius: 27px;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  gap: 14px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+.search-box i { font-size: 20px; }
+.search-box input { border: none; outline: none; width: 100%; font-size: 16px; color: #333333; }
+
+.content-area { flex-grow: 1; background-color: var(--bg-krem); padding: 36px; overflow-y: auto; }
+
+/* =========================================================================
+   UTILITAS KHUSUS ADMIN (TOMBOL, BADGE, COVER, SWITCH)
+   ========================================================================= */
+.btn-coklat { background-color: var(--coklat-utama); color: #FFFFFF; border: none; }
+.btn-coklat:hover { background-color: var(--coklat-hover); color: #FFFFFF; }
+.badge-coklat { background-color: var(--bg-badge-coklat); color: var(--coklat-utama); }
+
+.form-check-input:checked { background-color: var(--coklat-utama); border-color: var(--coklat-utama); }
+.book-mini-cover { width: 44px; height: 62px; object-fit: cover; border-radius: 6px; background-color: #EFEAE4; flex-shrink: 0; }

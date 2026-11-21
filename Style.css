@@ -1,0 +1,466 @@
+/* =========================================================================
+   VARIABEL TEMA & RESET DASAR
+   ========================================================================= */
+:root {
+  --coklat-tua: #3D2414;
+  --coklat-hover: #29170C;
+  --coklat-aksen: #462B1A;
+  --coklat-sedang: #8C6239;
+  --coklat-sidebar: #B6895B;
+  --border-sidebar: #9E7348;
+  --border-halus: #EBE5DF;
+  --bg-krem: #FAF8F5;
+  --teks-gelap: #1E140C;
+  --teks-redup: #8A8179;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.app-container {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #FFFFFF;
+}
+
+/* =========================================================================
+   SIDEBAR KIRI & KARTU USER
+   ========================================================================= */
+.sidebar {
+  width: 310px;
+  background-color: var(--coklat-sidebar);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid var(--border-sidebar);
+  flex-shrink: 0;
+}
+
+.logo-area {
+  height: 100px;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid var(--border-sidebar);
+}
+
+.logo-icon {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.badge-perpus {
+  background-color: #000000;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 7px;
+  width: fit-content;
+  margin-bottom: 4px;
+}
+
+.brand-name {
+  font-size: 28px;
+  font-weight: 800;
+  color: #000000;
+  line-height: 1;
+}
+
+.menu-section { padding: 28px 20px; }
+.menu-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #3E2718;
+  letter-spacing: 0.8px;
+  margin-bottom: 18px;
+  padding-left: 16px;
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 20px;
+  border-radius: 14px;
+  color: var(--teks-gelap);
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nav-item i { font-size: 22px; }
+.nav-item:hover, .nav-item.active {
+  background-color: var(--coklat-aksen);
+  color: #FFFFFF;
+}
+
+.user-card-wrapper { padding: 20px; }
+.user-card {
+  background-color: #F8F6F4;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.user-info { display: flex; align-items: center; gap: 12px; }
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: #E2DFDC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #555555;
+  flex-shrink: 0;
+}
+.avatar i { font-size: 22px; }
+.user-details h4 { font-size: 14px; font-weight: 700; color: var(--teks-gelap); margin: 0 0 2px; }
+.user-details p { font-size: 12px; color: #777777; margin: 0; }
+
+.btn-masuk {
+  background-color: var(--coklat-aksen);
+  color: #FFFFFF;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-masuk:hover { background-color: #2E1B10; }
+
+/* =========================================================================
+   AREA KANAN, TOPBAR SEARCH & KONTEN UTAMA
+   ========================================================================= */
+.main-wrapper {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.topbar {
+  height: 100px;
+  background-color: var(--coklat-sidebar);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 40px;
+  border-bottom: 1px solid var(--border-sidebar);
+  flex-shrink: 0;
+}
+
+.search-box {
+  background-color: #FFFFFF;
+  width: 100%;
+  max-width: 680px;
+  height: 54px;
+  border-radius: 27px;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  gap: 14px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+.search-box i { font-size: 20px; }
+.search-box input { border: none; outline: none; width: 100%; font-size: 16px; color: #333333; }
+
+.content-area {
+  flex-grow: 1;
+  background-color: #FFFFFF;
+  padding: 36px;
+  overflow-y: auto;
+}
+
+/* =========================================================================
+   BANNER & HEADER SECTION HOME
+   ========================================================================= */
+.hero-banner {
+  background-color: var(--coklat-tua);
+  border-radius: 20px;
+  padding: 32px 36px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  color: #FFFFFF;
+}
+
+.hero-text { max-width: 580px; }
+.badge-banner {
+  display: inline-block;
+  background-color: #543622;
+  color: #DFC3A8;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+}
+.hero-title { font-size: 26px; font-weight: 800; margin-bottom: 10px; color: #FFFFFF; }
+.hero-desc { font-size: 14px; color: #D7C7B9; line-height: 1.6; margin-bottom: 22px; }
+
+.btn-banner-rekom {
+  display: inline-block;
+  background-color: var(--coklat-sidebar);
+  color: var(--teks-gelap);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 11px 22px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+.btn-banner-rekom:hover { background-color: #C99B6D; color: var(--teks-gelap); }
+
+.hero-image-box {
+  width: 280px;
+  height: 185px;
+  background-color: #4A301F;
+  border: 1px solid #634430;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #B89F8B;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.section-heading { font-size: 18px; font-weight: 800; color: var(--teks-gelap); }
+.section-sub { font-size: 13px; color: #7A726B; }
+.link-lihat-semua { background: none; border: none; padding: 0; font-size: 13px; font-weight: 700; color: var(--coklat-aksen); cursor: pointer; }
+.link-lihat-semua:hover { text-decoration: underline; }
+
+/* =========================================================================
+   KARTU SLOT BUKU (KATALOG & REKOMENDASI)
+   ========================================================================= */
+.book-slot-card {
+  width: 100%;
+  height: 100%;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-halus);
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.book-slot-card:hover { transform: translateY(-4px); box-shadow: 0 8px 18px rgba(70, 43, 26, 0.08); }
+
+.slot-img-placeholder, .loan-cover-thumb, .riwayat-mini-cover, .review-cover-wrapper, .review-mini-thumb {
+  background-color: #EBEBEB;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #888888;
+  flex-shrink: 0;
+}
+
+.slot-img-placeholder { width: 100%; height: 190px; border-radius: 12px; flex-direction: column; font-size: 12px; margin-bottom: 12px; }
+.slot-genre { display: block; font-size: 11px; font-weight: 700; color: var(--border-sidebar); margin-bottom: 3px; }
+.slot-title { font-size: 15px; font-weight: 800; color: var(--teks-gelap); margin-bottom: 2px; }
+.slot-author { font-size: 12px; color: var(--teks-redup); margin-bottom: 14px; }
+
+.slot-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 10px;
+  border-top: 1px solid #F3EFEA;
+}
+
+.badge-tersedia { background-color: #E7F6EC; color: #1E7E48; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 6px; }
+.btn-pinjam-slot {
+  background-color: var(--coklat-aksen);
+  color: #FFFFFF;
+  border: none;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.btn-pinjam-slot:hover { background-color: #2E1B10; }
+
+/* =========================================================================
+   HALAMAN PINJAMAN & RIWAYAT
+   ========================================================================= */
+.stat-pill-box, .loan-active-card, .riwayat-table-card, .review-wait-card, .review-written-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-halus);
+}
+
+.stat-pill-box { border-radius: 12px; padding: 10px 16px; font-size: 13px; color: var(--teks-gelap); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02); }
+.loan-active-card { border-radius: 18px; padding: 20px; box-shadow: 0 4px 12px rgba(70, 43, 26, 0.04); height: 100%; }
+.loan-cover-thumb { width: 96px; height: 136px; border-radius: 10px; object-fit: cover; }
+.loan-code { font-size: 12px; font-weight: 700; color: var(--border-sidebar); }
+
+.badge-status-dipinjam, .badge-selesai-kembali {
+  background-color: #F6EFE6;
+  color: #9E6B38;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+  display: inline-block;
+}
+
+.loan-date-box {
+  background-color: var(--bg-krem);
+  border: 1px solid #F0ECE6;
+  border-radius: 12px;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+}
+.loan-date-box small { display: block; font-size: 11px; color: var(--teks-redup); }
+.loan-date-box strong { font-size: 13px; color: var(--teks-gelap); }
+
+.btn-perpanjang, .btn-kembalikan {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  width: 100%;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.btn-perpanjang { background-color: #F4F1ED; color: var(--teks-gelap); }
+.btn-perpanjang:hover { background-color: #E7E1DA; }
+.btn-kembalikan, .btn-tulis-ulasan { background-color: var(--coklat-tua); color: #FFFFFF; }
+.btn-kembalikan:hover, .btn-tulis-ulasan:hover { background-color: var(--coklat-hover); }
+
+.riwayat-table-card { border-radius: 18px; overflow: hidden; box-shadow: 0 4px 12px rgba(70, 43, 26, 0.03); }
+.riwayat-table-card thead th {
+  background-color: var(--bg-krem);
+  color: var(--teks-redup);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  padding: 14px 20px;
+  border-bottom: 1px solid #EFECE8;
+}
+.riwayat-table-card tbody td { padding: 16px 20px; border-bottom: 1px solid #F3EFEA; font-size: 13.5px; color: var(--teks-gelap); }
+.riwayat-mini-cover { width: 38px; height: 52px; border-radius: 6px; object-fit: cover; font-size: 14px; }
+
+.btn-pinjam-lagi {
+  background-color: #FFFFFF;
+  color: var(--teks-gelap);
+  border: 1px solid #DCD6CE;
+  border-radius: 9px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-pinjam-lagi:hover { border-color: var(--coklat-tua); background-color: var(--bg-krem); }
+
+/* =========================================================================
+   HALAMAN ULASAN BUKU
+   ========================================================================= */
+.section-pill-bar { width: 5px; height: 20px; background-color: var(--coklat-sedang); border-radius: 4px; display: inline-block; }
+
+.review-wait-card {
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(70, 43, 26, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 100%;
+}
+
+.review-cover-wrapper { position: relative; width: 96px; height: 136px; border-radius: 10px; overflow: hidden; }
+.review-cover-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+
+.badge-selesai-overlay {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background-color: rgba(30, 20, 12, 0.85);
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 12px;
+}
+
+.review-category-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--coklat-sedang); display: block; margin-bottom: 3px; }
+.btn-tulis-ulasan { border: none; border-radius: 10px; padding: 10px 16px; font-size: 13px; font-weight: 700; white-space: nowrap; cursor: pointer; transition: background-color 0.2s; }
+
+.review-written-card { border-radius: 18px; padding: 22px; box-shadow: 0 4px 12px rgba(70, 43, 26, 0.03); }
+.review-written-header {
+  background-color: var(--bg-krem);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.review-mini-thumb { width: 48px; height: 66px; border-radius: 8px; object-fit: cover; }
+
+.pill-meta-info, .pill-meta-success {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.pill-meta-info { background-color: #F4F1ED; color: #5C524A; }
+.pill-meta-success { background-color: #F6EFE6; color: #9E6B38; }
+
+.review-quote-box {
+  background-color: var(--bg-krem);
+  border-radius: 12px;
+  padding: 16px 20px;
+  color: #2C221A;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-top: 14px;
+}
+
+.btn-aksi-ulasan { background: none; border: none; font-size: 13px; font-weight: 700; cursor: pointer; padding: 4px 8px; border-radius: 6px; transition: background-color 0.2s; }
+.btn-edit-ulasan { color: #5C524A; }
+.btn-edit-ulasan:hover { background-color: #F4F1ED; color: var(--teks-gelap); }
+.btn-hapus-ulasan { color: #DC2626; }
+.btn-hapus-ulasan:hover { background-color: #FEF2F2; }

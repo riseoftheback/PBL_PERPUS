@@ -1,0 +1,208 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #FAF8F5; /* Warna krem hangat sesuai desain */
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.login-wrapper {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Logo Atas */
+.login-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.badge-perpus {
+  background-color: #000000;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  width: fit-content;
+  margin-bottom: 2px;
+}
+
+.brand-name {
+  font-size: 24px;
+  font-weight: 800;
+  color: #000000;
+  line-height: 1;
+}
+
+/* Card Utama */
+.login-card {
+  width: 100%;
+  background-color: #FFFFFF;
+  border-radius: 20px;
+  padding: 36px 32px;
+  box-shadow: 0 10px 30px rgba(70, 43, 26, 0.08);
+  border: 1px solid #F0ECE6;
+}
+
+.card-heading {
+  font-size: 24px;
+  font-weight: 800;
+  color: #1E140C;
+  margin-bottom: 6px;
+}
+
+.card-subheading {
+  font-size: 14px;
+  color: #7A726B;
+  margin-bottom: 24px;
+}
+
+.form-label-custom {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1E140C;
+  margin-bottom: 8px;
+}
+
+/* Switch Pengguna / Admin */
+.role-switcher {
+  display: flex;
+  background-color: #F4F2EF;
+  padding: 5px;
+  border-radius: 12px;
+  border: 1px solid #E8E3DC;
+}
+
+.role-btn {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #5C534B;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.role-btn.active {
+  background-color: #462B1A;
+  color: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(70, 43, 26, 0.2);
+}
+
+/* Input Fields */
+.form-control-custom {
+  width: 100%;
+  height: 46px;
+  padding: 0 16px;
+  border-radius: 11px;
+  border: 1px solid #DCD6CE;
+  font-size: 14px;
+  color: #1E140C;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-control-custom:focus {
+  border-color: #462B1A;
+}
+
+.form-control-custom::placeholder {
+  color: #A8A098;
+}
+
+.forgot-link {
+  font-size: 12px;
+  font-weight: 600;
+  color: #462B1A;
+  text-decoration: none;
+}
+
+.forgot-link:hover {
+  text-decoration: underline;
+}
+
+/* Password Eye Icon */
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper input {
+  padding-right: 44px;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #8C837A;
+  cursor: pointer;
+  font-size: 17px;
+}
+
+/* Checkbox Ingat Saya */
+.form-check-custom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.form-check-custom input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #462B1A;
+  cursor: pointer;
+}
+
+.form-check-custom label {
+  font-size: 13px;
+  color: #4A423B;
+  cursor: pointer;
+}
+
+/* Tombol Submit */
+.btn-login-submit {
+  width: 100%;
+  height: 48px;
+  background-color: #462B1A;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-login-submit:hover {
+  background-color: #2E1B10;
+}
+
+.copyright-text {
+  margin-top: 24px;
+  font-size: 12px;
+  color: #9E958C;
+}
