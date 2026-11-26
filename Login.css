@@ -133,17 +133,6 @@ body {
   color: #A8A098;
 }
 
-.forgot-link {
-  font-size: 12px;
-  font-weight: 600;
-  color: #462B1A;
-  text-decoration: none;
-}
-
-.forgot-link:hover {
-  text-decoration: underline;
-}
-
 /* Password Eye Icon */
 .password-wrapper {
   position: relative;
